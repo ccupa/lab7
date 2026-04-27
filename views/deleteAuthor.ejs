@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Author</title>
+    <%- include("partials/header.ejs") %>
+</head>
+<body>
+    <%- include("partials/navbar") %>
+    <h1>Delete Author</h1>
+
+    <p>Are you sure you want to delete this author?</p>
+
+    <p>
+        <strong><%= authorInfo[0].firstName %> <%= authorInfo[0].lastName %></strong>
+    </p>
+
+    <form action="/deleteAuthor" method="POST">
+        <input type="hidden" name="authorId" value="<%= authorInfo[0].authorId %>">
+        <button type="submit">Yes, Delete</button>
+    </form>
+
+    <br>
+
+    <a href="/authors">Cancel</a>
+
+    <footer>
+        <%- include("partials/footer.ejs") %>
+    </footer>
+
+</body>
+</html>

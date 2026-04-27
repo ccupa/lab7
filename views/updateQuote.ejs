@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Quote</title>
+</head>
+<body>
+    <%- include("partials/navbar") %>
+
+    <h1>Update Quote</h1>
+
+    Category: <%= quoteInfo.category %><br>
+    AuthorId: <%= quoteInfo.authorId %><br>
+
+    <form action="/updateQuote" method="POST">
+        <input type="hidden" name="quoteId" value="<%= quoteInfo.quoteId %>">
+
+        Quote:
+        <textarea name="quote"><%= quoteInfo.quote %></textarea><br>
+
+        Category:
+        <select name="category">
+            <% for (let i of categories) { %>
+                <option value="<%= i.category %>"
+                    <%= i.category === quoteInfo.category ? "selected" : "" %>>
+                    <%= i.category %>
+                </option>
+            <% } %>
+        </select><br>
+
+        Author:
+        <select name="authorId">
+            <% for (let i of authors) { %>
+                <option value="<%= i.authorId %>"
+                    <%= i.authorId === quoteInfo.authorId ? "selected" : "" %>>
+                    <%= i.firstName %> <%= i.lastName %>
+                </option>
+            <% } %>
+        </select><br>
+
+        <button>Update Quote</button>
+    </form>
+    
+</body>
+</html>

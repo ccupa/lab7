@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Quotes</title>
+    <%- include("partials/header.ejs") %>
+</head>
+
+<body>
+    <%- include("partials/navbar") %>
+
+    <h1>All Quotes</h1>
+
+    <% for (let i of quotes) { %>
+
+        <a href="/updateQuote?quoteId=<%= i.quoteId %>">UPDATE</a>
+        <a href="/deleteQuote?quoteId=<%= i.quoteId %>">DELETE</a>
+
+        <%= i.quoteId %> <%= i.quote %> <br>
+    <% } %>
+
+</body>
+
+</html>
